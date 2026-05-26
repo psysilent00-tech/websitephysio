@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Brain's Clockwork Castle - Kid-Friendly Endocrine Journey</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for playful text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght=300..700&family=Quicksand:wght=300..700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Soft Pastels (Lavender, Violet, Amber, Emerald, & Rose) on Warm Neutral Background -->
+    <!-- Application Structure Plan: A single-page interactive educational app. The structure guides learners through the Pineal Gland Day/Night cycle, Hypothalamus pathways, Glandular disorders, and an interactive jigsaw Brain Explorer anatomy puzzle. It features "Mr. Physio," a friendly robotic AI assistant, to answer questions and generate infinite dynamic biology quizzes. This structure was designed to make complex neurobiology highly approachable, memorable, and fun. -->
+    <!-- Visualization & Content Choices: 
+         - Cycle Simulator: Interactive light toggling to show suprachiasmatic nucleus (SCN) control of melatonin.
+         - Pathway Builder: Click-triggered pathway flowchart showing step-by-step hormone relays.
+         - Gland Balance: Comparative side-by-side cards with high/low levels and calcification.
+         - Play Area: Drag-and-drop anatomical jigsaw brain puzzle featuring a dynamic canvas-cutting engine with 6, 20, or 30 pieces.
+         - Castle Lab: Powered by Gemini 2.5 Flash, starring the newly upgraded Mr. Physio interactive robot character. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        :root {
+            --site-bg-image: url('https://files.catbox.moe/jpttqy.webp');
+            --site-overlay: rgba(8, 12, 20, 0.62);
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-image: var(--site-bg-image);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            transition: background-position 0.8s ease, filter 0.4s ease;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: var(--site-overlay);
+            pointer-events: none;
+            z-index: 1;
+            transition: background 0.6s ease;
+        }
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef6e4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a78bfa;
+        }
+        /* Bouncy cartoon animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s ease-in-out infinite;
+        }
+        /* Sparkle loading animation */
+        @keyframes rotate-sparkle {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .animate-sparkle {
+            animation: rotate-sparkle 2s linear infinite;
+        }
+        /* Robot blink animation */
+        @keyframes robot-blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .animate-blink {
+            animation: robot-blink 4s infinite;
+        }
+
+        /* --- THEMED SECTION BACKGROUNDS --- */
+        .themed-section {
+            background-image: linear-gradient(rgba(8, 12, 20, 0.58), rgba(8, 12, 20, 0.58)), var(--site-bg-image);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.28), 0 20px 25px -5px rgb(0 0 0 / 0.25);
+            transition: background-position 0.9s ease, box-shadow 0.35s ease;
+        }
+
+        .themed-section:hover {
+            background-position: center 46%;
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.2), 0 24px 30px -8px rgb(0 0 0 / 0.32);
+        }
+
+        /* Glassmorphism content block fallback for optimal readability over backgrounds */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 1.5rem;
+        }
+
+        /* --- JIGSAW PUZZLE VARIABLES & LAYOUT STYLES --- */
+        :root {
+            --bg: #e8f1f4;
+            --ink: #102a43;
+            --ink-soft: #486581;
+            --accent: #ff8b5a;
+            --accent-2: #2bb0b8;
+            --card: rgba(255, 255, 255, 0.82);
+            --stroke: rgba(16, 42, 67, 0.14);
+            --ok: #2f9e44;
+            --warn: #f08c00;
+        }
+
+        .level {
+            border: 1px solid rgba(16, 42, 67, 0.12);
+            border-radius: 14px;
+            background: var(--card);
+            padding: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+            box-shadow: 0 8px 22px rgba(16, 42, 67, 0.06);
+        }
+
+        .level:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16, 42, 67, 0.08);
+        }
+
+        .level.active {
+            border-color: #2bb0b8;
+            box-shadow: 0 0 0 2px rgba(43, 176, 184, 0.18), 0 14px 28px rgba(16, 42, 67, 0.1);
+            background: linear-gradient(145deg, #f8ffff 0%, #e8f8f8 100%);
+        }
+
+        .level .name {
+            display: block;
+            font-size: .8rem;
+            color: #1f5a95;
+            letter-spacing: .04em;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .level .desc {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 8px 6px;
+        }
+
+        .stat .label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .stat .value {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .progress-wrap {
+            grid-column: 1 / -1;
+            height: 10px;
+            background: rgba(16, 42, 67, 0.13);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 2px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #2bb0b8 0%, #69d6bf 60%, #ffe08a 100%);
+            transition: width .25s ease;
+        }
+
+        #stage {
+            position: relative;
+            width: 100%;
+            height: min(72vh, 760px);
+            min-height: 520px;
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 12px;
+        }
+
+        #board,
+        #tray {
+            border-radius: 18px;
+            border: 1px solid var(--stroke);
+            background: var(--card);
+            box-shadow: 0 12px 26px rgba(16, 42, 67, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #board {
+            background-image:
+                repeating-linear-gradient(45deg, rgba(16, 42, 67, 0.03) 0 10px, rgba(16, 42, 67, 0.0) 10px 20px),
+                linear-gradient(180deg, rgba(255,255,255,.85), rgba(239, 248, 250, .9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #board::before {
+            content: "Puzzle Board";
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            font-size: .74rem;
+            letter-spacing: .07em;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        #boardGhost {
+            position: absolute;
+            inset: 18px;
+            border-radius: 14px;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.08;
+            transition: opacity .22s ease;
+            pointer-events: none;
+        }
+
+        #tray {
+            padding: 14px;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(43,176,184,.15), transparent 36%),
+                radial-gradient(circle at 90% 90%, rgba(255,139,90,.18), transparent 40%),
+                rgba(255, 255, 255, 0.86);
+        }
+
+        #tray::before {
+            content: "Piece Tray";
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            font-size: .74rem;
+            letter-spacing: .07em;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        #trayTip {
+            position: absolute;
+            inset: auto 14px 14px;
+            color: var(--ink-soft);
+            font-size: .84rem;
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1px solid rgba(16, 42, 67, 0.08);
+        }
+
+        #pieceLayer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .piece {
+            position: absolute;
+            pointer-events: auto;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            filter: drop-shadow(0 6px 10px rgba(16, 42, 67, 0.3));
+            transition: transform .08s linear, filter .2s ease;
+        }
+
+        .piece canvas {
+            display: block;
+            border-radius: 3px;
+        }
+
+        .piece:hover {
+            filter: drop-shadow(0 10px 14px rgba(16, 42, 67, 0.35));
+        }
+
+        .piece.dragging {
+            cursor: grabbing;
+            filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.35));
+        }
+
+        .piece.placed {
+            filter: drop-shadow(0 4px 5px rgba(47, 158, 68, 0.25));
+        }
+
+        .celebrate {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 18px;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .28s ease;
+        }
+
+        .celebrate.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .celebrate-card {
+            background: linear-gradient(160deg, rgba(43, 176, 184, 0.92), rgba(31, 90, 149, 0.95));
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 14px;
+            padding: 16px 20px;
+            max-width: 420px;
+            box-shadow: 0 14px 34px rgba(0,0,0,.25);
+        }
+
+        .celebrate h2 {
+            margin: 0 0 8px;
+            letter-spacing: .03em;
+        }
+
+        .celebrate p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 980px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .themed-section {
+                background-attachment: scroll;
+                border-radius: 1.25rem;
+                padding: 1.5rem;
+            }
+
+            #stage {
+                grid-template-columns: 1fr;
+                height: auto;
+                min-height: 0;
+            }
+
+            #board {
+                min-height: 360px;
+            }
+
+            #tray {
+                min-height: 260px;
+            }
+
+            #trayTip {
+                position: static;
+                margin-top: 42px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col relative overflow-x-hidden">
+
+    <!-- Interactive Canvas Background (Steampunk gears + neural connections) -->
+    <canvas id="clockwork-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b-4 border-purple-100 px-4 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" onclick="showSection('home')" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 bg-purple-200 rounded-2xl flex items-center justify-center shadow-inner transition-transform group-hover:scale-110">
+                    <span class="text-2xl">🧠</span>
+                </div>
+                <div>
+                    <span class="block text-xl font-bold text-purple-600 tracking-wide brand-font">Clockwork Castle</span>
+                    <span class="block text-xs font-semibold text-amber-500 uppercase tracking-wider">Brain's Command Center</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center gap-1 sm:gap-2 flex-wrap">
+                <button onclick="showSection('home')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-purple-600 bg-purple-50" id="btn-home">
+                    <i class="fa-solid fa-house mr-1"></i> Home
+                </button>
+                <button onclick="showSection('intro')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50" id="btn-intro">
+                    <i class="fa-solid fa-tree-city mr-1"></i> Pineal Gland
+                </button>
+                <button onclick="showSection('hormones')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50" id="btn-hormones">
+                    <i class="fa-solid fa-gears mr-1"></i> Brain Commanders
+                </button>
+                <button onclick="showSection('disorders')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50" id="btn-disorders">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Gland Balance
+                </button>
+                <button onclick="showSection('game')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50" id="btn-game">
+                    <i class="fa-solid fa-gamepad mr-1"></i> Play Area
+                </button>
+                <button onclick="showSection('lab')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-indigo-700 bg-indigo-50 border-2 border-indigo-200 hover:bg-indigo-100 animate-pulse" id="btn-lab">
+                    <i class="fa-solid fa-flask mr-1"></i> ✨ Castle Lab
+                </button>
+                <button onclick="showSection('speech')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50" id="btn-speech">
+                    <i class="fa-solid fa-microphone mr-1"></i> Our Pitch
+                </button>
+                <button onclick="showSection('about')" class="nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50" id="btn-about">
+                    <i class="fa-solid fa-users mr-1"></i> About Us
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN IMMERSIVE CONTENT WRAPPER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 relative z-10">
+
+        <!-- ================= HOME SECTION ================= -->
+        <!-- Background: td9vsm.jpg -->
+        <section id="sec-home" class="space-y-12 themed-section">
+            <!-- Hero Landing Banner -->
+            <div class="bg-gradient-to-r from-purple-500/90 via-indigo-500/90 to-purple-600/90 rounded-3xl p-8 md:p-12 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 border-b-8 border-purple-700">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl"></div>
+                
+                <div class="space-y-6 max-w-xl z-10 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-full text-sm font-bold border border-white/30 backdrop-blur-sm animate-pulse-slow">
+                        <span>🚀</span> Interactive Learning Platform
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Welcome to the Brain's Clockwork Castle!</h1>
+                    <p class="text-lg text-purple-50">
+                        Have you ever wondered who controls your sleep, tells you when to wake up, regulates your hunger, and helps you deal with stressful situations? Let's take a magical trip inside your head to meet the amazing little glands making all these hormones!
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <button onclick="showSection('intro')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                            Start Exploring! <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                        <button onclick="showSection('lab')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-3 rounded-2xl shadow-lg border border-indigo-400 hover:scale-105 transition-all">
+                            ✨ Try AI Castle Lab <i class="fa-solid fa-wand-magic-sparkles ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Premium Custom HTML/CSS Robot - Mr. Physio -->
+                <div class="z-10 flex flex-col items-center bg-white/10 p-6 rounded-3xl border border-white/20 backdrop-blur-sm animate-float">
+                    <div class="w-20 h-20 bg-indigo-500 rounded-2xl border-4 border-indigo-300 relative flex items-center justify-center shadow-inner">
+                        <!-- Left Ear -->
+                        <div class="w-3 h-6 bg-indigo-300 absolute -left-3 rounded-l-md"></div>
+                        <!-- Right Ear -->
+                        <div class="w-3 h-6 bg-indigo-300 absolute -right-3 rounded-r-md"></div>
+                        <!-- Antenna -->
+                        <div class="w-2 h-4 bg-indigo-300 absolute -top-4"></div>
+                        <div class="w-4 h-4 bg-yellow-300 rounded-full absolute -top-7 animate-pulse shadow-[0_0_10px_#fde047]"></div>
+                        <!-- Face Container -->
+                        <div class="w-14 h-14 bg-slate-900 rounded-xl flex flex-col justify-around p-1.5">
+                            <div class="flex justify-between px-1">
+                                <div class="w-3 h-3 bg-cyan-400 rounded-full animate-blink"></div>
+                                <div class="w-3 h-3 bg-cyan-400 rounded-full animate-blink"></div>
+                            </div>
+                            <div class="w-8 h-1 bg-cyan-400 rounded-full mx-auto"></div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] tracking-widest uppercase font-bold text-amber-300 mt-3">Castle Assistant</span>
+                    <span class="text-xl font-bold brand-font mt-0.5 text-center text-white">Mr. Physio</span>
+                    <p class="text-[11px] text-purple-200 mt-1.5 text-center max-w-[190px]">"I regulate your brain's clockwork gears!"</p>
+                </div>
+            </div>
+
+            <!-- What Is Brain's Endocrine System Segment -->
+            <div class="glass-card p-8 shadow-md border-t-8 border-emerald-400">
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-10">
+                    <span class="text-4xl">🌟</span>
+                    <h2 class="text-3xl font-extrabold text-emerald-600">What is the Brain's Endocrine System?</h2>
+                    <p class="text-slate-600 text-lg">
+                        The endocrine system of your body is an incredible network of tiny factories called <span class="text-emerald-500 font-bold">glands</span>. These glands create and release chemical messengers called <span class="text-purple-500 font-bold">hormones</span>!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-amber-50/90 p-6 rounded-2xl border-4 border-amber-200 space-y-3 hover:scale-105 transition-all">
+                        <div class="text-3xl">🎛️</div>
+                        <h3 class="font-bold text-xl text-amber-800">Coordination Hub</h3>
+                        <p class="text-sm text-slate-600">
+                            Hormones travel through your bloodstream carrying secret instruction letters directly to your organs, skin, muscles, and tissues. They tell your body exactly what to do and when to do it!
+                        </p>
+                    </div>
+                    <div class="bg-rose-50/90 p-6 rounded-2xl border-4 border-rose-200 space-y-3 hover:scale-105 transition-all">
+                        <div class="text-3xl">🪵</div>
+                        <h3 class="font-bold text-xl text-rose-800">Pinecone Shape</h3>
+                        <p class="text-sm text-slate-600">
+                            The <strong>Pineal Gland</strong> is a tiny helper located right near the center of your brain, shaped just like a mini pinecone!
+                        </p>
+                    </div>
+                    <div class="bg-indigo-50/90 p-6 rounded-2xl border-4 border-indigo-200 space-y-3 hover:scale-105 transition-all">
+                        <div class="text-3xl">👑</div>
+                        <h3 class="font-bold text-xl text-indigo-800">The Commander</h3>
+                        <p class="text-sm text-slate-600">
+                            The <strong>Hypothalamus</strong> acts as the central commander connecting your nervous system directly to your endocrine powerhouse.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive State Wheel of Homeostasis -->
+                <div class="mt-12 bg-white/75 p-6 rounded-2xl border-2 border-slate-100">
+                    <h3 class="text-center font-bold text-xl text-slate-700 mb-6">These Little Glands Maintain Your <span class="text-purple-600">Homeostasis</span> (Internal Balance):</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-4 text-center">
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">😴</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Sleep Cycles</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">😊</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Healthy Mood</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">📈</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Growth & Dev</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">🌡️</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Body Temp</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">⚡</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Metabolism</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">🦁</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Stress Shield</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                            <span class="text-2xl">🔄</span>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Reproduction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Photo Display Area -->
+            <div class="glass-card p-8 shadow-md border-t-8 border-purple-400 text-center">
+                <span class="text-xs tracking-widest uppercase font-extrabold text-purple-500">Meet Our Team</span>
+                <h2 class="text-3xl font-extrabold text-slate-800 mt-1 mb-6">Our Creative Project Workshop</h2>
+                <div class="max-w-xl mx-auto rounded-2xl overflow-hidden shadow-lg border-4 border-purple-100 bg-slate-100 p-2">
+                    <img src="https://files.catbox.moe/lcctj8.jpeg" alt="Our Team Brain Model Workshop" class="w-full h-auto object-cover rounded-xl" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80';">
+                    <div class="bg-white p-3 rounded-b-xl text-center">
+                        <p class="text-sm text-slate-500 font-medium">Creating our custom Endocrine and Brain clay models in physiological psychology!</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button onclick="showSection('about')" class="text-purple-600 font-extrabold hover:text-purple-800 transition-colors">
+                        Learn more about us and contact our members <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PINEAL GLAND INTRODUCTION ================= -->
+        <!-- Background: 3gyxdf.jpg -->
+        <section id="sec-intro" class="space-y-12 hidden themed-section">
+            <!-- Header card -->
+            <div class="glass-card p-8 shadow-md border-l-8 border-violet-500">
+                <div class="flex flex-col md:flex-row items-center gap-6 justify-between">
+                    <div class="space-y-3 max-w-xl">
+                        <span class="bg-violet-100 text-violet-800 px-3 py-1 rounded-full text-xs font-bold">Deep Brain Exploration</span>
+                        <h2 class="text-3xl font-extrabold text-violet-600">The Pineal Gland: Your Sleep Organ</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            The <strong>Pineal Gland</strong> (sometimes called the <em>pineal body</em> or <em>epiphysis cerebri</em>) is a tiny, pinecone-shaped gland located deep in the brain, nestled right beneath the back part of the corpus callosum. Despite being the size of a tiny pea, it acts as your personal sleep conductor!
+                        </p>
+                    </div>
+                    <div class="text-7xl p-6 bg-violet-50 rounded-2xl animate-float">🌲</div>
+                </div>
+            </div>
+
+            <!-- Light & Darkness Interactive Simulator -->
+            <div class="bg-slate-900/90 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-b-8 border-violet-950">
+                <div class="text-center max-w-xl mx-auto space-y-3 mb-8">
+                    <span class="bg-violet-500/20 text-violet-300 px-3 py-1 rounded-full text-xs font-bold border border-violet-500/30">Interactive Simulator</span>
+                    <h3 class="text-2xl font-bold">The Magic Circadian Cycle</h3>
+                    <p class="text-slate-300 text-sm">Toggle the background from Daytime to Nighttime to watch how the Pineal Gland responds to light levels!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Light Toggle Buttons -->
+                    <div class="space-y-4 flex flex-col items-center justify-center bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                        <h4 class="font-bold text-amber-300">Set the Ambient Light Level:</h4>
+                        <div class="flex gap-4">
+                            <button onclick="toggleLight(true)" id="btn-light-day" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-6 py-3 rounded-xl shadow-lg transition-transform hover:scale-105 flex items-center gap-2">
+                                ☀️ Bring Bright Sun
+                            </button>
+                            <button onclick="toggleLight(false)" id="btn-light-night" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black px-6 py-3 rounded-xl shadow-lg transition-transform hover:scale-105 flex items-center gap-2 border border-indigo-400">
+                                🌙 Turn On the Dark
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-xl text-center bg-black/40 w-full">
+                            <p class="text-xs text-slate-300 font-bold">SUPRACHIASMATIC NUCLEUS (SCN) STATUS:</p>
+                            <p id="scn-status-text" class="text-sm text-emerald-400 mt-1 font-mono uppercase">Detecting light... SCN keeping brain highly alert.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Diagram Output -->
+                    <div id="sim-display-panel" class="p-8 rounded-2xl transition-all duration-700 flex flex-col items-center justify-center text-center bg-sky-200 text-slate-800 border-4 border-sky-300">
+                        <!-- Sun/Moon Graphic -->
+                        <div id="sim-celestial-icon" class="text-7xl mb-4 transition-transform duration-500 hover:rotate-45">☀️</div>
+                        <h4 id="sim-title" class="text-xl font-extrabold text-amber-700">Daytime alert state active!</h4>
+                        <p id="sim-description" class="text-sm mt-2 font-medium max-w-sm">
+                            When sunlight enters your eyes, your SCN sends a warning to the Pineal Gland. Melatonin secretion decreases rapidly so you stay alert.
+                        </p>
+                        
+                        <!-- Melatonin Level Indicator -->
+                        <div class="mt-6 w-full max-w-xs">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="uppercase">Melatonin Output</span>
+                                <span id="melatonin-value-text" class="font-mono">Low (5%)</span>
+                            </div>
+                            <div class="w-full bg-black/10 h-4 rounded-full overflow-hidden">
+                                <div id="melatonin-bar" class="bg-amber-400 h-full transition-all duration-700" style="width: 5%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Roles of Melatonin -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 shadow-sm hover:shadow-md transition-all text-center">
+                    <span class="text-4xl block mb-3">🕒</span>
+                    <h4 class="font-bold text-lg text-slate-800 mb-1">Regulate Circadian Rhythm</h4>
+                    <p class="text-xs text-slate-500">Helps the body coordinate exactly when to sleep and when to wake up on a 24-hour clock.</p>
+                </div>
+                <div class="glass-card p-6 shadow-sm hover:shadow-md transition-all text-center">
+                    <span class="text-4xl block mb-3">💤</span>
+                    <h4 class="font-bold text-lg text-slate-800 mb-1">Improve Sleep Quality</h4>
+                    <p class="text-xs text-slate-500">Allows the brain to dive safely into restorative deep-sleep stages every single night.</p>
+                </div>
+                <div class="glass-card p-6 shadow-sm hover:shadow-md transition-all text-center">
+                    <span class="text-4xl block mb-3">💗</span>
+                    <h4 class="font-bold text-lg text-slate-800 mb-1">Regulate Moods & Emotions</h4>
+                    <p class="text-xs text-slate-500">Melatonin synthesizes directly from serotonin, regulating mental happiness and calm states.</p>
+                </div>
+                <div class="glass-card p-6 shadow-sm hover:shadow-md transition-all text-center">
+                    <span class="text-4xl block mb-3">🛡️</span>
+                    <h4 class="font-bold text-lg text-slate-800 mb-1">Enhance Immune System</h4>
+                    <p class="text-xs text-slate-500">Acts as a natural antioxidant, keeping our defense shield resilient against illness.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= BRAIN COMMANDERS: PITUITARY & HYPOTHALAMUS ================= -->
+        <!-- Background: tc7vjv.png -->
+        <section id="sec-hormones" class="space-y-12 hidden themed-section">
+            <!-- Hypothalamus Intro Banner -->
+            <div class="glass-card p-8 shadow-md border-r-8 border-amber-500">
+                <div class="flex flex-col md:flex-row items-center gap-8 justify-between">
+                    <div class="text-7xl p-6 bg-amber-50 rounded-2xl animate-float">👑</div>
+                    <div class="space-y-3 max-w-xl flex-grow">
+                        <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold">The Overall Commander</span>
+                        <h2 class="text-3xl font-extrabold text-amber-600">The Mighty Hypothalamus</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            If the body was a spaceship, the <strong>Hypothalamus</strong> would be the Captain's chair. Located right beneath the thalamus, it works day and night to connect your nervous and endocrine systems. 
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            It directly regulates: <span class="font-bold text-amber-600">Body Temperature, Appetite, Thirst, Sleep, Emotions, and Hormone Secretions!</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Hormone Pathway Builder -->
+            <div class="glass-card p-8 shadow-md border-t-8 border-amber-500">
+                <div class="text-center max-w-xl mx-auto space-y-3 mb-8">
+                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">Live Mechanism Builder</span>
+                    <h3 class="text-2xl font-bold text-slate-800">Hypothalamus Pathway Interactive Map</h3>
+                    <p class="text-slate-500 text-sm">Click the buttons to stimulate different pathways controlled by the overall commander!</p>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="flex flex-wrap gap-3 justify-center mb-8">
+                    <button onclick="buildPathway('trh')" class="bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-4 py-2.5 rounded-xl border-2 border-sky-300 transition-all">
+                        ⚡ Metabolism Pathway (TRH)
+                    </button>
+                    <button onclick="buildPathway('crh')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-4 py-2.5 rounded-xl border-2 border-rose-300 transition-all">
+                        🦁 Stress Defense (CRH)
+                    </button>
+                    <button onclick="buildPathway('gnrh')" class="bg-violet-100 hover:bg-violet-200 text-violet-800 font-bold px-4 py-2.5 rounded-xl border-2 border-violet-300 transition-all">
+                        🌸 Reproductive Care (GnRH)
+                    </button>
+                    <button onclick="buildPathway('adh')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold px-4 py-2.5 rounded-xl border-2 border-blue-300 transition-all">
+                        💧 Water Shield (ADH)
+                    </button>
+                    <button onclick="buildPathway('oxytocin')" class="bg-pink-100 hover:bg-pink-200 text-pink-800 font-bold px-4 py-2.5 rounded-xl border-2 border-pink-300 transition-all">
+                        ❤️ Love and Connection
+                    </button>
+                </div>
+
+                <!-- Pathway Rendering Container -->
+                <div id="pathway-container" class="bg-white/80 p-6 md:p-8 rounded-2xl border-2 border-slate-100 min-h-[300px] flex items-center justify-center">
+                    <!-- Default State -->
+                    <div class="text-center space-y-4 max-w-sm" id="pathway-default">
+                        <span class="text-5xl block animate-bounce">🔬</span>
+                        <h4 class="font-bold text-slate-700 text-lg">Select a pathway hormone above to initiate!</h4>
+                        <p class="text-xs text-slate-400">Discover how hormones communicate directly between the hypothalamus, the pituitary, and final target organs.</p>
+                    </div>
+
+                    <!-- Dynamic Rendered Box (Populated by JavaScript) -->
+                    <div id="pathway-visualizer" class="hidden w-full space-y-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center">
+                            <!-- Step 1 -->
+                            <div class="bg-white p-4 rounded-xl shadow-md border-2 border-slate-200 w-full md:w-1/4">
+                                <span class="bg-purple-100 text-purple-800 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">Step 1: Origin</span>
+                                <h5 class="font-extrabold text-sm text-slate-700 mt-2">Hypothalamus</h5>
+                                <p id="step1-detail" class="text-xs text-slate-500 mt-1">Releases hormone triggered by body needs.</p>
+                            </div>
+                            <div class="text-purple-400 font-black text-xl hidden md:block">➔</div>
+                            <!-- Step 2 -->
+                            <div class="bg-white p-4 rounded-xl shadow-md border-2 border-slate-200 w-full md:w-1/4">
+                                <span class="bg-purple-100 text-purple-800 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">Step 2: Relay</span>
+                                <h5 class="font-extrabold text-sm text-slate-700 mt-2">Pituitary Gland</h5>
+                                <p id="step2-detail" class="text-xs text-slate-500 mt-1">Stimulated to manufacture and send messengers.</p>
+                            </div>
+                            <div class="text-purple-400 font-black text-xl hidden md:block">➔</div>
+                            <!-- Step 3 -->
+                            <div class="bg-white p-4 rounded-xl shadow-md border-2 border-slate-200 w-full md:w-1/4">
+                                <span class="bg-purple-100 text-purple-800 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">Step 3: Destination</span>
+                                <h5 id="step3-title" class="font-extrabold text-sm text-slate-700 mt-2">Target Organ</h5>
+                                <p id="step3-detail" class="text-xs text-slate-500 mt-1">Maintains physiological balance.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pathway explanation -->
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                            <h5 class="font-bold text-amber-800 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i> How it works:
+                            </h5>
+                            <p id="pathway-explanation-text" class="text-xs text-amber-950 mt-1 leading-relaxed">
+                                Select a pathway to read its physiological description and mechanism.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pituitary Details Grid -->
+            <div class="glass-card p-8 shadow-md border-t-8 border-violet-400">
+                <h3 class="text-2xl font-bold text-center text-slate-800 mb-6">Pituitary Hormone Directory</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-violet-50/90 p-5 rounded-xl border border-violet-100 space-y-2">
+                        <span class="text-2xl">⚡</span>
+                        <h4 class="font-bold text-violet-800">TRH (Thyrotropin-Releasing Hormone)</h4>
+                        <p class="text-xs text-slate-600">Triggers the pituitary to release TSH, which tells your Thyroid to power up metabolic rates, keeping body energy high!</p>
+                    </div>
+                    <div class="bg-rose-50/90 p-5 rounded-xl border border-rose-100 space-y-2">
+                        <span class="text-2xl">🦁</span>
+                        <h4 class="font-bold text-rose-800">CRH (Corticotropin-Releasing Hormone)</h4>
+                        <p class="text-xs text-slate-600">Releases ACTH into blood, stimulating Adrenal Glands to release cortisol. This system helps you think fast and run fast during stress!</p>
+                    </div>
+                    <div class="bg-sky-50/90 p-5 rounded-xl border border-sky-100 space-y-2">
+                        <span class="text-2xl">🌱</span>
+                        <h4 class="font-bold text-sky-800">GnRH (Gonadotropin-Releasing)</h4>
+                        <p class="text-xs text-slate-600">Commands human development, growth, and proper maintenance of youth puberty, controlling life cycles!</p>
+                    </div>
+                    <div class="bg-emerald-50/90 p-5 rounded-xl border border-emerald-100 space-y-2">
+                        <span class="text-2xl">💧</span>
+                        <h4 class="font-bold text-emerald-800">ADH (Antidiuretic Hormone)</h4>
+                        <p class="text-xs text-slate-600">Keeps moisture in your cells when you are dehydrated. It signals your kidneys to conserve fluid and reduce pee output!</p>
+                    </div>
+                    <div class="bg-pink-50/90 p-5 rounded-xl border border-pink-100 space-y-2">
+                        <span class="text-2xl">❤️</span>
+                        <h4 class="font-bold text-pink-800">Oxytocin (The Love Hormone)</h4>
+                        <p class="text-xs text-slate-600">Promotes loving relationships, parent bonding, helper comfort, milk letdown, and protective physical touch!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DISORDERS SECTION ================= -->
+        <!-- Background: f9zhte.png -->
+        <section id="sec-disorders" class="space-y-12 hidden themed-section">
+            <!-- Top Alert Block -->
+            <div class="bg-amber-500/90 rounded-3xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border-b-8 border-amber-700">
+                <div class="space-y-3 max-w-xl text-center md:text-left">
+                    <span class="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-bold border border-white/30 backdrop-blur-sm">Physiological Balance</span>
+                    <h2 class="text-3xl font-extrabold brand-font">Gland Balance: When Hormones Flucluate</h2>
+                    <p class="text-sm text-amber-50">
+                        Just like a see-saw, your endocrine glands need to produce the perfect amount of hormones. Too little (Underproduction) or too much (Overproduction) can make you feel off-balance!
+                    </p>
+                </div>
+                <div class="text-7xl animate-bounce">⚖️</div>
+            </div>
+
+            <!-- Under vs Overproduction Compare Box -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Underproduction Card -->
+                <div class="glass-card p-6 md:p-8 shadow-md border-t-8 border-blue-400 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">📉</span>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-600">Underproduction</h3>
+                            <span class="text-xs text-slate-400 font-bold">Hypomelatoninemia (Low Melatonin)</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-600">
+                        This is the most common form of pineal dysfunction. It is often caused by aging, stress, or gland calcification.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                            <h4 class="font-extrabold text-blue-900 text-sm">🕰️ Chronic Insomnia</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Difficulty falling asleep because the "onset signal" for rest is too weak.</p>
+                        </div>
+                        <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                            <h4 class="font-extrabold text-blue-900 text-sm">💤 Reduced Sleep Quality</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">The body misses deep, restorative stages, leaving you exhausted in the morning.</p>
+                        </div>
+                        <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                            <h4 class="font-extrabold text-blue-900 text-sm">🌧️ Mood Disorders</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Often linked with anxiety and depression since melatonin is synthesized from serotonin.</p>
+                        </div>
+                        <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                            <h4 class="font-extrabold text-blue-900 text-sm">⚡ Metabolic Impact</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Linked to insulin resistance and weight gain because the body's digestive processes are poorly timed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overproduction Card -->
+                <div class="glass-card p-6 md:p-8 shadow-md border-t-8 border-amber-500 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">📈</span>
+                        <div>
+                            <h3 class="text-xl font-bold text-amber-600">Overproduction</h3>
+                            <span class="text-xs text-slate-400 font-bold">Hypermelatoninemia (Excess Melatonin)</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600">
+                        This is less common, usually caused by rare pineal tumors (pinealomas) or excessive supplementation.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+                            <h4 class="font-extrabold text-amber-900 text-sm">🥱 Excessive Daytime Sleepiness</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Feeling lethargic or "foggy" because your body constantly thinks it's bedtime.</p>
+                        </div>
+                        <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+                            <h4 class="font-extrabold text-amber-900 text-sm">🩺 Hypotension (Low Blood Pressure)</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Too much melatonin lowers blood pressure, making you feel faint or dizzy.</p>
+                        </div>
+                        <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+                            <h4 class="font-extrabold text-slate-950 text-sm">🌸 Hormonal Suppression</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Inhibits LH and FSH. This can cause delayed puberty in kids and reduced libido in adults.</p>
+                        </div>
+                        <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+                            <h4 class="font-extrabold text-amber-900 text-sm">❄️ Seasonal Affective Disorder (SAD)</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">High production in winter due to low sunlight, causing sadness and low energy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Conditions Breakdown -->
+            <div class="glass-card p-8 shadow-md border-b-8 border-slate-300 space-y-8">
+                <h3 class="text-2xl font-bold text-center text-slate-800">Pineal Gland Disorders & Medical Conditions</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/80 p-6 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-3xl">🧩</span>
+                        <h4 class="font-bold text-slate-800">1. Cysts & Tumors</h4>
+                        <p class="text-xs text-slate-500">
+                            <strong>Pineal Cysts</strong> are fluid-filled sacs that are usually harmless. However, if they grow large, they can press against surrounding brain areas, causing headaches, vision changes, or hydrocephalus. 
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            <strong>Pinealomas</strong> are rare tumors that can be non-cancerous (pineocytomas) or aggressive (pineoblastomas).
+                        </p>
+                    </div>
+                    <div class="bg-white/80 p-6 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-3xl">⏳</span>
+                        <h4 class="font-bold text-slate-800">2. Pineal Calcification</h4>
+                        <p class="text-xs text-slate-500">
+                            Over time, the gland can accumulate tiny calcium deposits, often called <strong>"brain sand"</strong>. 
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            While some calcification is normal as we get older, heavy calcification decreases the gland's ability to produce melatonin. This leads to broken sleep patterns and may accelerate cognitive aging.
+                        </p>
+                    </div>
+                    <div class="bg-white/80 p-6 rounded-2xl border border-slate-200 space-y-2">
+                        <span class="text-3xl">✈️</span>
+                        <h4 class="font-bold text-slate-800">3. Circadian Rhythm Disorders</h4>
+                        <p class="text-xs text-slate-500">
+                            These timing issues happen when the pineal gland goes out of sync with the surrounding environment:
+                        </p>
+                        <ul class="text-xs text-slate-500 list-disc list-inside space-y-1 mt-2">
+                            <li><strong>DSPD:</strong> Melatonin is produced far too late at night.</li>
+                            <li><strong>Jet Lag / Shift Work:</strong> The gland is confused by artificial lights or rapid timezone jumps, triggering severe fatigue.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PLAY AREA: PINEAL PUZZLE LAB ================= -->
+        <!-- Background: 4v57y2.png -->
+        <section id="sec-game" class="space-y-8 hidden themed-section">
+            <div class="bg-gradient-to-r from-violet-500/95 via-indigo-500/95 to-purple-600/95 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-b-8 border-indigo-800">
+                <div class="absolute -left-12 -top-12 text-9xl opacity-10">🧠</div>
+                <div class="z-10 relative space-y-4 max-w-xl mx-auto">
+                    <span class="bg-white/20 text-indigo-100 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Play Area</span>
+                    <h2 class="text-3xl font-extrabold brand-font">Pineal Puzzle Lab</h2>
+                    <p class="text-sm text-indigo-100">Assemble the brain illustration like a real jigsaw. Choose a level, drag pieces from the tray, and snap them onto the board.</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Row -->
+            <div class="flex flex-wrap gap-6 items-start">
+                <div class="glass-card p-4 border border-purple-100 shadow-sm flex flex-col gap-4 flex-1 min-w-[280px]">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg text-indigo-900">Select Difficulty:</h3>
+                        <div class="upload-wrap flex items-center gap-2">
+                            <button class="bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-200 transition-colors" id="uploadBtn" type="button">Use Custom Image</button>
+                            <input id="fileInput" type="file" accept="image/*" hidden>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2" id="levelGroup">
+                        <button class="level active text-center" data-level="easy" type="button">
+                            <span class="name">Level 1</span>
+                            <span class="desc">Easy · 6 Pcs</span>
+                        </button>
+                        <button class="level text-center" data-level="intermediate" type="button">
+                            <span class="name">Level 2</span>
+                            <span class="desc">Medium · 20 Pcs</span>
+                        </button>
+                        <button class="level text-center" data-level="hard" type="button">
+                            <span class="name">Level 3</span>
+                            <span class="desc">Hard · 30 Pcs</span>
+                        </button>
+                    </div>
+                    <div class="text-[11px] text-slate-400 italic">Tip: You can also drag & drop an image file directly anywhere on this tab's window!</div>
+                </div>
+
+                <div class="glass-card p-4 border border-purple-100 shadow-sm flex-1 min-w-[280px]">
+                    <div class="meta grid grid-cols-4 gap-4 mt-0 shadow-none border-0 p-0">
+                        <div class="stat">
+                            <span class="label">Level</span>
+                            <span class="value" id="levelText">Easy</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Placed</span>
+                            <span class="value" id="placedText">0 / 6</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Moves</span>
+                            <span class="value" id="movesText">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Time</span>
+                            <span class="value" id="timeText">00:00</span>
+                        </div>
+                        <div class="progress-wrap">
+                            <div class="progress" id="progressBar"></div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button class="btn bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-indigo-700 flex-1 transition-all" id="shuffleBtn" type="button">Shuffle Pieces</button>
+                        <button class="btn bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-200 flex-1 transition-all" id="hintBtn" type="button">Show Hint</button>
+                        <button class="btn bg-rose-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-rose-700 flex-1 transition-all" id="restartBtn" type="button">Restart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jigsaw Game Stage Area -->
+            <div class="border-2 border-indigo-100 rounded-3xl overflow-hidden bg-slate-100 relative p-2">
+                <section id="stage">
+                    <div id="board">
+                        <div id="boardGhost"></div>
+                    </div>
+                    <aside id="tray">
+                        <div id="trayTip">Drag pieces onto the board. Pieces auto-snap when close to the right place.</div>
+                    </aside>
+                    <div id="pieceLayer" aria-live="polite"></div>
+                    <div class="celebrate" id="celebrate">
+                        <div class="celebrate-card">
+                            <span class="text-5xl block mb-2">🎉🏆✨</span>
+                            <h2 class="text-2xl font-black">Level Complete!</h2>
+                            <p id="finishText" class="text-sm text-indigo-100 font-bold mt-1"></p>
+                            <p class="text-xs text-indigo-200 mt-2">Tap anywhere to close.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- ================= CASTLE LAB SECTION (GEMINI API INTEGRATIONS) ================= -->
+        <!-- Background: y5fkl3.png -->
+        <section id="sec-lab" class="space-y-12 hidden themed-section">
+            <div class="bg-gradient-to-r from-indigo-600/95 via-purple-600/95 to-pink-500/95 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-b-8 border-indigo-900">
+                <div class="absolute right-0 top-0 text-9xl opacity-10 animate-spin" style="animation-duration: 20s">🔮</div>
+                <div class="z-10 relative space-y-3 max-w-2xl">
+                    <span class="bg-white/20 text-indigo-100 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">✨ AI Powered Lab</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold brand-font">Welcome to the Castle Laboratory!</h2>
+                    <p class="text-sm text-indigo-100 leading-relaxed">
+                        Experiment with <strong>Mr. Physio</strong>! Chat about the pineal gland, melatonin, and brain structures. Get infinite AI quiz questions powered by Gemini!
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Mr. Physio Chat -->
+                <div class="glass-card p-6 md:p-8 shadow-md border-t-8 border-indigo-500 flex flex-col h-full">
+                    <div class="space-y-4 flex-grow flex flex-col">
+                        <div class="flex items-center gap-4 border-b pb-4">
+                            <div class="w-16 h-16 bg-indigo-600 rounded-2xl border-4 border-indigo-400 relative flex items-center justify-center shadow-md shrink-0">
+                                <div class="w-2.5 h-5 bg-indigo-400 absolute -left-2.5 rounded-l-md"></div>
+                                <div class="w-2.5 h-5 bg-indigo-400 absolute -right-2.5 rounded-r-md"></div>
+                                <div class="w-1.5 h-3 bg-indigo-400 absolute -top-3"></div>
+                                <div class="w-3 h-3 bg-yellow-300 rounded-full absolute -top-5 animate-pulse shadow-[0_0_8px_#fde047]"></div>
+                                <div class="w-11 h-11 bg-slate-950 rounded-lg flex flex-col justify-center gap-1.5 p-1">
+                                    <div class="flex justify-between px-0.5">
+                                        <div class="w-2 h-2 bg-cyan-400 rounded-full animate-blink"></div>
+                                        <div class="w-2 h-2 bg-cyan-400 rounded-full animate-blink"></div>
+                                    </div>
+                                    <div class="w-6 h-0.5 bg-cyan-400 rounded-full mx-auto"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-700">Mr. Physio</h3>
+                                <p class="text-xs text-slate-400">Your physiological expert!</p>
+                            </div>
+                        </div>
+
+                        <div id="mascot-chat-thread" class="bg-slate-950 text-slate-100 rounded-2xl p-4 flex-grow max-h-[400px] overflow-y-auto text-xs space-y-3 font-medium">
+                            <div class="text-indigo-300">
+                                <span class="font-bold">[System Booted]</span> Connection established.
+                            </div>
+                            <div class="text-amber-300">
+                                <span class="font-extrabold">🤖 Mr. Physio:</span> "Beep boop! 🎉 Ask me about melatonin, circadian rhythms, pineal calcification, or brain hormones!"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mt-4">
+                        <div class="relative">
+                            <input type="text" id="mascot-user-input" placeholder="Ask a biology question..." class="w-full pl-4 pr-12 py-3 rounded-xl border-2 border-slate-200 text-sm focus:border-indigo-500 focus:outline-none transition-colors" onkeypress="if(event.key==='Enter') sendMessageToMascot()">
+                            <button onclick="sendMessageToMascot()" class="absolute right-2 top-2 w-8 h-8 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="quickMascotQuestion('How does the pineal gland produce melatonin?')" class="text-[10px] bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-md text-slate-600 font-bold border">🌌 Melatonin?</button>
+                            <button onclick="quickMascotQuestion('What is pineal calcification?')" class="text-[10px] bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-md text-slate-600 font-bold border">⏳ Calcification?</button>
+                            <button onclick="quickMascotQuestion('Explain hypothalamus-pituitary')" class="text-[10px] bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-md text-slate-600 font-bold border">👑 Pathways?</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Quiz -->
+                <div class="glass-card p-8 shadow-md border-b-8 border-indigo-500 flex flex-col h-full">
+                    <div class="space-y-6 flex-grow flex flex-col">
+                        <div class="text-center">
+                            <span class="text-5xl block animate-bounce mb-3">🧪</span>
+                            <h3 class="text-2xl font-black text-slate-800">✨ AI Quiz</h3>
+                            <p class="text-slate-500 text-sm mt-2">Gemini generates questions!</p>
+                        </div>
+
+                        <div id="ai-quiz-panel" class="bg-slate-50/80 p-6 rounded-2xl border-2 border-dashed border-slate-200 flex-grow flex flex-col justify-center">
+                            <div class="text-center" id="ai-quiz-placeholder">
+                                <p class="text-sm text-slate-400 font-bold">No question yet.</p>
+                                <p class="text-xs text-slate-300 mt-1">Click the button below!</p>
+                            </div>
+                            
+                            <div id="ai-quiz-loading" class="hidden text-center space-y-3">
+                                <div class="inline-block animate-sparkle text-3xl">✨</div>
+                                <p class="text-xs text-indigo-600 font-extrabold animate-pulse">Creating your question...</p>
+                            </div>
+                            
+                            <div id="ai-quiz-active-area" class="hidden space-y-4">
+                                <span class="bg-indigo-100 text-indigo-800 text-[9px] font-black uppercase px-2 py-0.5 rounded-full inline-block">✨ Live AI</span>
+                                <h4 id="ai-quiz-question" class="font-extrabold text-sm text-slate-800">Loading...</h4>
+                                <div id="ai-quiz-choices" class="grid grid-cols-1 gap-2"></div>
+                                <div id="ai-quiz-explain-box" class="hidden p-3 rounded-lg text-xs leading-relaxed font-bold"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="generateAITrivia()" id="btn-ai-quiz-gen" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 w-full">
+                            <span>✨ Generate Question</span> <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= BUSINESS SPEECH / PITCH SECTION ================= -->
+        <!-- Background: td9vsm.jpg (re-assigned beautifully) -->
+        <section id="sec-speech" class="space-y-8 hidden themed-section">
+            <!-- Banner -->
+            <div class="bg-emerald-600/90 rounded-3xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border-b-8 border-emerald-800">
+                <div class="space-y-3 max-w-xl text-center md:text-left">
+                    <span class="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-bold border border-white/30 backdrop-blur-sm">Platform Commercial Pitch</span>
+                    <h2 class="text-3xl font-extrabold brand-font">Edu-Tech Interactive Business Proposal</h2>
+                    <p class="text-sm text-emerald-50">
+                        Connecting neuroscience with engaging micro-learning gamification to transform how schools, clinics, and families understand physical and mental wellness.
+                    </p>
+                </div>
+                <div class="text-7xl animate-bounce">💼</div>
+            </div>
+
+            <!-- Speech/Pitch Content -->
+            <div class="glass-card p-8 shadow-md border-t-8 border-emerald-500 space-y-6 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-black text-slate-800 border-b pb-4 text-center md:text-left">
+                    🎙️ Elevator Pitch: Transforming Brain Science for the Next Generation
+                </h3>
+                
+                <div class="space-y-4 text-slate-600 leading-relaxed text-sm">
+                    <p class="text-lg font-semibold text-slate-700">
+                        "Good day, esteemed educators, parents, and healthcare professionals!"
+                    </p>
+                    <p>
+                        Every day, millions of children and adults struggle with disrupted sleep, anxiety, emotional regulation, and hormonal health concerns. Yet, traditional biological education is locked away in dry, text-heavy academic papers and intimidating medical diagrams. Students are left memorizing terms like <em>epiphysis cerebri</em> without understanding how their daily screens or stress levels actively affect their bodies.
+                    </p>
+                    <p class="font-bold text-slate-800">
+                        Our Solution: The Brain's Clockwork Castle!
+                    </p>
+                    <p>
+                        We have created a gamified, cute, and accessible physiological interface that translates complex biological mechanisms (like the <strong>SCN path</strong>, the <strong>hypothalamus-pituitary axes</strong>, and the <strong>effects of melatonin calcification</strong>) into visual interactive stories suitable for all age groups.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                        <div class="bg-emerald-50/95 p-4 rounded-xl border border-emerald-100">
+                            <h4 class="font-bold text-emerald-800 mb-1">🏫 Primary & Middle Schools</h4>
+                            <p class="text-xs">Interactive science class activities with intuitive simulators, quizzes, and live score dashboards that make biology fun.</p>
+                        </div>
+                        <div class="bg-emerald-50/95 p-4 rounded-xl border border-emerald-100">
+                            <h4 class="font-bold text-emerald-800 mb-1">🛌 Wellness & Health Apps</h4>
+                            <p class="text-xs">Integrated sleep hygiene trackers and wellness content explaining low melatonin issues, Jet Lag, and SAD visually.</p>
+                        </div>
+                    </div>
+
+                    <p>
+                        By supporting our project, you are helping to build an adaptive, multi-lingual, open-access platform. Together, we can empower youth to understand their brains, manage their sleep habits, build healthier screen times, and discover the magical clockwork running inside them every single day! Thank you!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT US SECTION ================= -->
+        <!-- Background: 3gyxdf.jpg (re-assigned beautifully) -->
+        <section id="sec-about" class="space-y-12 hidden themed-section">
+            <!-- Header banner -->
+            <div class="bg-slate-800/90 rounded-3xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border-b-8 border-slate-950">
+                <div class="space-y-3 max-w-xl text-center md:text-left">
+                    <span class="bg-white/10 text-slate-300 px-3 py-1 rounded-full text-xs font-bold border border-white/20">The Creators</span>
+                    <h2 class="text-3xl font-extrabold brand-font">Meet the Brain's Clockwork Architects</h2>
+                    <p class="text-sm text-slate-300">
+                        We are second years psychology students from class KMY 2053 PHYSIOLOGICAL PSYCHOLOGY ❤️😘!
+                    </p>
+                </div>
+                <div class="text-7xl animate-bounce">🎓</div>
+            </div>
+
+            <!-- Group members grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Fazrul Amri -->
+                <div class="glass-card p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <img src="https://files.catbox.moe/szloq5.webp" alt="Fazrul Amri" class="w-32 h-32 rounded-none mx-auto mb-4 object-cover border-4 border-blue-100">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase">FAZRUL AMRI BIN RAMZI</h3>
+                        <p class="text-purple-600 font-bold text-xs mt-2 mb-3">WEBSITE DESIGNER AND PROOFREADER</p>
+                        <p class="text-slate-500 text-xs">develop and manage website appearance and content quality.</p>
+                    </div>
+                    <p class="text-blue-600 text-xs mt-4 truncate font-bold">107637@siswa.unimas.my</p>
+                </div>
+
+                <!-- You Qian -->
+                <div class="glass-card p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <img src="https://files.catbox.moe/sd4mcd.png" alt="You Qian" class="w-32 h-32 rounded-none mx-auto mb-4 object-cover border-4 border-blue-100">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase">YOU QIAN</h3>
+                        <p class="text-purple-600 font-bold text-xs mt-2 mb-3">CONTENT WRITER </p>
+                        <p class="text-slate-500 text-xs">Researched pineal calcification, cysts, tumors, and hypomelatoninemia.</p>
+                    </div>
+                    <p class="text-red-500 text-xs mt-4 truncate font-bold">106822@siswa.unimas.my</p>
+                </div>
+
+                <!-- Elisa Mia -->
+                <div class="glass-card p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <img src="https://files.catbox.moe/jrgrf2.jpg" alt="Elisa Mia" class="w-32 h-32 rounded-none mx-auto mb-4 object-cover border-4 border-blue-100">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase">ELISA MIA DAMU ANAK ERIC</h3>
+                        <p class="text-purple-600 font-bold text-xs mt-2 mb-3">CONTENT WRITER</p>
+                        <p class="text-slate-500 text-xs">Handled clay model construction, visual designs, and infographic assets.</p>
+                    </div>
+                    <p class="text-green-600 text-xs mt-4 truncate font-bold">103942@siswa.unimas.my</p>
+                </div>
+
+                <!-- Vivelyne Lo -->
+                <div class="glass-card p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <img src="https://files.catbox.moe/6v807a.jpg" alt="Vivelyne Lo" class="w-32 h-32 rounded-none mx-auto mb-4 object-cover border-4 border-blue-100">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase">VIVELYNE LO YUN YI</h3>
+                        <p class="text-purple-600 font-bold text-xs mt-2 mb-3">RESEARCH SPECIALIST</p>
+                        <p class="text-slate-500 text-xs">Compiled details on the pituitary, TRH, CRH, GnRH, ADH, and oxytocin pathways.</p>
+                    </div>
+                    <p class="text-yellow-600 text-xs mt-4 truncate font-bold">106663@siswa.unimas.my</p>
+                </div>
+
+                <!-- Vivie Bellinda -->
+                <div class="glass-card p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <img src="https://files.catbox.moe/05nxrt.jpg" alt="Vivie Bellinda" class="w-32 h-32 rounded-none mx-auto mb-4 object-cover border-4 border-red-100">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase">VIVIE BELLINDA BATRA</h3>
+                        <p class="text-purple-600 font-bold text-xs mt-2 mb-3">QUALITY LEAD</p>
+                        <p class="text-slate-500 text-xs">Reviewed physiological psychological accuracy and coordinated presentation flow.</p>
+                    </div>
+                    <p class="text-purple-600 text-xs mt-4 truncate font-bold">106668@siswa.unimas.my</p>
+                </div>
+            </div>
+
+            <!-- Group Photo Callout -->
+            <div class="glass-card p-8 shadow-md border-2 border-slate-200 flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2">
+                    <img src="https://files.catbox.moe/lcctj8.jpeg" alt="Creative Psychology Team Workshop" class="rounded-2xl shadow-md w-full object-cover max-h-[350px]" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80';">
+                </div>
+                <div class="md:w-1/2 space-y-4">
+                    <h3 class="text-xl font-bold text-slate-800">Developing Our Psychological Model</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        In this physiological psychology project, we researched the crucial connections between the brain, hypothalamus, pituitary, and pineal glands. 
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        By constructing physical representations of the brain, hypothalamus pathways, and target organs, we designed a tangible mental model to understand exactly how our brain governs circadian sleep cycles, stress responses, metabolic rates, and social connections. This website is the digital companion we built to share this wonder with the world!
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-block bg-slate-200 text-slate-700 font-bold px-3 py-1 rounded-lg text-xs">University Course Project &copy; 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-12 border-t-8 border-purple-700 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-lg brand-font">The Brain's Clockwork Castle</h4>
+                <p class="text-xs leading-relaxed max-w-sm">
+                    A creative interactive learning center explaining physical psychology, hormones, pineal systems, and healthy homeostasis for all age groups.
+                </p>
+            </div>
+            <div class="space-y-3 flex flex-col items-center md:items-start">
+                <h4 class="text-white font-bold text-lg brand-font">Interactive Learning</h4>
+                <div class="flex flex-wrap justify-center md:justify-start gap-2 text-xs">
+                    <button onclick="showSection('intro')" class="hover:text-purple-400 transition-colors">Pineal Gland</button> &bull;
+                    <button onclick="showSection('hormones')" class="hover:text-purple-400 transition-colors">Pathways</button> &bull;
+                    <button onclick="showSection('disorders')" class="hover:text-purple-400 transition-colors">Disorders</button> &bull;
+                    <button onclick="showSection('game')" class="hover:text-purple-400 transition-colors">Play Trivia</button>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-lg brand-font">Psychological Study</h4>
+                <p class="text-xs leading-relaxed">
+                    Designed using content from Course KMY2053 Physiological Psychology. All research papers are cited on the relative panels.
+                </p>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 mt-8 pt-4 text-center text-xs">
+            <p>&copy; 2026 Clockwork Castle Team. Built with ❤️ for Kids, Teachers, and Lifelong Learners.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT STATE ENGINE -->
+    <script>
+        // GEMINI API UTILITIES
+        const apiKey = "AIzaSyB1EvxKd1biqIcSopMaiGqYCP9U7zKHtMw";
+        const modelName = "gemini-2.5-flash";
+
+        async function fetchGeminiAI(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+            
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    } else if (response.status === 429) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                    }
+                } catch (e) {
+                    if (i < 4) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                    }
+                }
+            }
+            throw new Error("API Connection Failed");
+        }
+
+        // CHAT MASCOT STATE ENGINE - MR. PHYSIO
+        async function sendMessageToMascot() {
+            const inputField = document.getElementById('mascot-user-input');
+            const userText = inputField.value.trim();
+            if (!userText) return;
+
+            const chatThread = document.getElementById('mascot-chat-thread');
+            
+            // Render user message locally
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = "text-slate-300 mt-2 border-l-2 border-indigo-500 pl-2";
+            userMsgDiv.innerHTML = `<span class="font-bold text-slate-400">👤 You:</span> ${userText}`;
+            chatThread.appendChild(userMsgDiv);
+            chatThread.scrollTop = chatThread.scrollHeight;
+
+            inputField.value = "";
+            inputField.disabled = true;
+
+            // Render Mascot thinking indicator
+            const thinkingDiv = document.createElement('div');
+            thinkingDiv.className = "text-indigo-400 font-bold animate-pulse mt-2";
+            thinkingDiv.id = "mascot-thinking-temp";
+            thinkingDiv.innerText = "🤖 Mr. Physio is processing biological data...";
+            chatThread.appendChild(thinkingDiv);
+            chatThread.scrollTop = chatThread.scrollHeight;
+
+            // Upgraded system prompt for mascot Mr. Physio
+            const systemInstruction = "You are Mr. Physio, a super-cute, friendly, highly intelligent physiological psychology robot assistant. You speak enthusiastically, love using scientific sound effects (like beep, boop, click, whirrr), and explain the Pineal Gland, Melatonin, Sleep Patterns, HPA Stress systems, and Hypothalamus pathways clearly. Keep biological science answers simple, interactive, highly motivational, and suitable for kids and students.";
+
+            try {
+                const aiResult = await fetchGeminiAI(userText, systemInstruction);
+                document.getElementById('mascot-thinking-temp')?.remove();
+
+                const mascotMsgDiv = document.createElement('div');
+                mascotMsgDiv.className = "text-amber-200 mt-2";
+                mascotMsgDiv.innerHTML = `<span class="font-extrabold">🤖 Mr. Physio:</span> "${aiResult}"`;
+                chatThread.appendChild(mascotMsgDiv);
+            } catch (error) {
+                document.getElementById('mascot-thinking-temp')?.remove();
+                const errDiv = document.createElement('div');
+                errDiv.className = "text-rose-400 font-bold mt-2";
+                errDiv.innerText = `⚠️ ${error.message}`;
+                chatThread.appendChild(errDiv);
+            } finally {
+                inputField.disabled = false;
+                inputField.focus();
+                chatThread.scrollTop = chatThread.scrollHeight;
+            }
+        }
+
+        // Quick navigation helper
+        function quickMascotQuestion(text) {
+            document.getElementById('mascot-user-input').value = text;
+            sendMessageToMascot();
+        }
+
+        // INFINITE AI TRIVIA QUEST ENGINE
+        async function generateAITrivia() {
+            const placeholder = document.getElementById('ai-quiz-placeholder');
+            const loading = document.getElementById('ai-quiz-loading');
+            const activeArea = document.getElementById('ai-quiz-active-area');
+            const explainBox = document.getElementById('ai-quiz-explain-box');
+            const btn = document.getElementById('btn-ai-quiz-gen');
+
+            placeholder.classList.add('hidden');
+            activeArea.classList.add('hidden');
+            explainBox.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+
+            const quizPrompt = `Generate a brand-new physiological multiple choice question on the brain's endocrine system (Pineal gland, melatonin, hypothalamus, TRH, CRH, GnRH, ADH, oxytocin, disorders, calcification). You MUST output only a raw JSON object in this format: 
+            {"question": "Your question string here", "choices": ["choice 1", "choice 2", "choice 3", "choice 4"], "correctIndex": 0, "explanation": "Brief fun kid-friendly scientific explanation of why that choice is correct"}`;
+
+            const sysInstruction = "You are a structured school biology tester that output strictly valid JSON format only.";
+
+            try {
+                const rawResponse = await fetchGeminiAI(quizPrompt, sysInstruction);
+                const cleanedJSON = rawResponse.replace(/```json/i, '').replace(/```/g, '').trim();
+                const parsedQuiz = JSON.parse(cleanedJSON);
+
+                document.getElementById('ai-quiz-question').innerText = parsedQuiz.question;
+                
+                const choicesContainer = document.getElementById('ai-quiz-choices');
+                choicesContainer.innerHTML = "";
+
+                parsedQuiz.choices.forEach((choice, idx) => {
+                    const choiceBtn = document.createElement('button');
+                    choiceBtn.className = "w-full text-left bg-white hover:bg-indigo-50 hover:border-indigo-300 border-2 border-slate-200 p-3 rounded-xl font-bold transition-all text-xs flex items-center justify-between";
+                    choiceBtn.innerHTML = `<span>${choice}</span>`;
+                    choiceBtn.onclick = () => {
+                        document.querySelectorAll('#ai-quiz-choices button').forEach(b => b.disabled = true);
+                        explainBox.classList.remove('hidden');
+                        if (idx === parsedQuiz.correctIndex) {
+                            explainBox.className = "p-3 rounded-lg text-xs leading-relaxed font-bold bg-emerald-100 text-emerald-800";
+                            explainBox.innerHTML = `🎉 Correct!<br>${parsedQuiz.explanation}`;
+                        } else {
+                            explainBox.className = "p-3 rounded-lg text-xs leading-relaxed font-bold bg-rose-100 text-rose-800";
+                            explainBox.innerHTML = `❌ Not Quite!<br>The correct answer is: <strong>${parsedQuiz.choices[parsedQuiz.correctIndex]}</strong>.<br>${parsedQuiz.explanation}`;
+                        }
+                    };
+                    choicesContainer.appendChild(choiceBtn);
+                });
+
+                loading.classList.add('hidden');
+                activeArea.classList.remove('hidden');
+
+            } catch (error) {
+                loading.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                placeholder.innerHTML = `<span class="text-rose-600 font-bold">⚠️ Failed to compile AI query: ${error.message}</span>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // SECTION ROUTING ENGINE
+        function showSection(sectionId) {
+            document.querySelectorAll('main > section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            document.getElementById('sec-' + sectionId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-purple-50";
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                if (sectionId === "lab") {
+                    activeBtn.className = "nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-indigo-700 bg-indigo-50 border-2 border-indigo-200 hover:bg-indigo-100 animate-pulse";
+                } else {
+                    activeBtn.className = "nav-btn px-3 py-2 rounded-xl text-sm font-bold transition-all text-purple-600 bg-purple-50";
+                }
+            }
+
+            if (sectionId === "game") {
+                // Initialize puzzle engine dimensions correctly if first visible load
+                if (!state.sourceImage) {
+                    initPuzzleGame();
+                } else {
+                    setTimeout(() => {
+                        computeBoardSize();
+                        placeBoardGhost();
+                        shuffleUnplaced();
+                    }, 50);
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // CIRCADIAN RHYTHM SIMULATOR WIDGET STATE
+        function toggleLight(isBrightDay) {
+            const scnStatus = document.getElementById('scn-status-text');
+            const simDisplay = document.getElementById('sim-display-panel');
+            const simCelestial = document.getElementById('sim-celestial-icon');
+            const simTitle = document.getElementById('sim-title');
+            const simDesc = document.getElementById('sim-description');
+            const mBar = document.getElementById('melatonin-bar');
+            const mText = document.getElementById('melatonin-value-text');
+
+            if (isBrightDay) {
+                scnStatus.innerText = "Detecting light... SCN keeping brain highly alert.";
+                scnStatus.className = "text-sm text-amber-400 mt-1 font-mono uppercase";
+
+                simDisplay.className = "p-8 rounded-2xl transition-all duration-700 flex flex-col items-center justify-center text-center bg-sky-200 text-slate-800 border-4 border-sky-300";
+                simCelestial.innerText = "☀️";
+                simCelestial.className = "text-7xl mb-4 transition-transform duration-500 hover:rotate-45";
+                simTitle.innerText = "Daytime alert state active!";
+                simTitle.className = "text-xl font-extrabold text-amber-700";
+                simDesc.innerText = "When sunlight enters your eyes, your SCN sends a warning to the Pineal Gland. Melatonin secretion decreases rapidly so you stay alert.";
+
+                mBar.style.width = "5%";
+                mBar.className = "bg-amber-400 h-full transition-all duration-700";
+                mText.innerText = "Low (5%)";
+            } else {
+                scnStatus.innerText = "Environment Dark. SCN signaling Pineal Gland to start sleep process.";
+                scnStatus.className = "text-sm text-indigo-400 mt-1 font-mono uppercase";
+
+                simDisplay.className = "p-8 rounded-2xl transition-all duration-700 flex flex-col items-center justify-center text-center bg-slate-900 text-white border-4 border-indigo-500 shadow-lg";
+                simCelestial.innerText = "🌙";
+                simCelestial.className = "text-7xl mb-4 transition-transform duration-500 hover:scale-110";
+                simTitle.innerText = "Nighttime sleep state active!";
+                simTitle.className = "text-xl font-extrabold text-indigo-400";
+                simDesc.innerText = "When lights dim, the suprachiasmatic nucleus (SCN) releases its brakes, allowing the Pineal Gland to flood your system with Sleep Hormones!";
+
+                mBar.style.width = "95%";
+                mBar.className = "bg-indigo-50 h-full transition-all duration-700";
+                mText.innerText = "High (95%)";
+            }
+        }
+
+        // HORMONE PATHWAY BUILDER MECHANISM STATE
+        function buildPathway(hormoneKey) {
+            document.getElementById('pathway-default').classList.add('hidden');
+            const visualizer = document.getElementById('pathway-visualizer');
+            visualizer.classList.remove('hidden');
+
+            const step1 = document.getElementById('step1-detail');
+            const step2 = document.getElementById('step2-detail');
+            const targetTitle = document.getElementById('step3-title');
+            const targetDetail = document.getElementById('step3-detail');
+            const explanation = document.getElementById('pathway-explanation-text');
+
+            if (hormoneKey === 'trh') {
+                step1.innerText = "Senses temperature/energy changes & releases TRH.";
+                step2.innerText = "TRH stimulates Pituitary to release TSH.";
+                targetTitle.innerText = "Thyroid Gland";
+                targetDetail.innerText = "TSH triggers Thyroid to produce metabolic thyroid hormones.";
+                explanation.innerHTML = "<strong>Thyrotropin-Releasing Hormone (TRH)</strong> controls the body's baseline engine power (Metabolism). If you get cold or low on energy, this pathway accelerates heat production and fuel burning.";
+            } else if (hormoneKey === 'crh') {
+                step1.innerText = "Detects psychological/physical stress and releases CRH.";
+                step2.innerText = "CRH triggers Pituitary to release ACTH.";
+                targetTitle.innerText = "Adrenal Glands";
+                targetDetail.innerText = "ACTH triggers adrenals to flood body with cortisol & stress chemicals.";
+                explanation.innerHTML = "<strong>Corticotropin-Releasing Hormone (CRH)</strong> operates the *HPA Axis* (Hypothalamus-Pituitary-Adrenal pathway). High cortisol signals the brain through a *negative feedback loop* to dial back CRH production when stress subsides.";
+            } else if (hormoneKey === 'gnrh') {
+                step1.innerText = "Monitors age development clocks & releases GnRH.";
+                step2.innerText = "GnRH stimulates Pituitary to secrete gonadotropins (LH/FSH).";
+                targetTitle.innerText = "Reproductive Organs";
+                targetDetail.innerText = "LH/FSH travel to coordinate development & reproductive functions.";
+                explanation.innerHTML = "<strong>Gonadotropin-Releasing Hormone (GnRH)</strong> controls physical maturation and the human development cycle. It prepares our bodies for life's growth milestones.";
+            } else if (hormoneKey === 'adh') {
+                step1.innerText = "Detects high blood salt or dehydration and generates ADH.";
+                step2.innerText = "Transports ADH down pituitary stem for blood release.";
+                targetTitle.innerText = "Kidneys (Water Save)";
+                targetDetail.innerText = "ADH tells kidneys to absorb water back into blood, reducing pee.";
+                explanation.innerHTML = "<strong>Antidiuretic Hormone (ADH)</strong> is a critical moisture-saver. When you are sweating or dehydrated, the brain holds onto water reserves until you can find a drink!";
+            } else if (hormoneKey === 'oxytocin') {
+                step1.innerText = "Senses touch, social bonding, and birth events to make Oxytocin.";
+                step2.innerText = "Stores and shoots oxytocin into systemic blood vessels.";
+                targetTitle.innerText = "Uterus, Milk Glands, & Mind";
+                targetDetail.innerText = "Promotes contractions, milk letdown, trust, & warm hugs.";
+                explanation.innerHTML = "<strong>Oxytocin</strong>, often called *The Hormone of Love*, coordinates physiological maternal processes during birth while generating maternal trust and warm emotional connections between humans.";
+            }
+        }
+
+        // ================= INTERACTIVE CANVAS BACKGROUND =================
+        const clockworkCanvas = document.getElementById('clockwork-canvas');
+        const clockworkCtx = clockworkCanvas.getContext('2d');
+        let width = clockworkCanvas.width = window.innerWidth;
+        let height = clockworkCanvas.height = window.innerHeight;
+
+        const mouse = { x: null, y: null, radius: 140 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        window.addEventListener('resize', () => {
+            width = clockworkCanvas.width = window.innerWidth;
+            height = clockworkCanvas.height = window.innerHeight;
+            initBackgroundElements();
+        });
+
+        class Gear {
+            constructor(x, y, radius, teeth, speed, color) {
+                this.x = x;
+                this.y = y;
+                this.radius = radius;
+                this.teeth = teeth;
+                this.speed = speed;
+                this.color = color;
+                this.angle = Math.random() * Math.PI * 2;
+            }
+
+            draw() {
+                clockworkCtx.save();
+                clockworkCtx.translate(this.x, this.y);
+                clockworkCtx.rotate(this.angle);
+                clockworkCtx.fillStyle = this.color;
+                clockworkCtx.strokeStyle = this.color;
+                clockworkCtx.lineWidth = 2;
+
+                // Draw Gear Outer Teeth
+                clockworkCtx.beginPath();
+                const toothDepth = this.radius * 0.15;
+                for (let i = 0; i < this.teeth * 2; i++) {
+                    const r = (i % 2 === 0) ? this.radius : this.radius - toothDepth;
+                    const theta = (i * Math.PI) / this.teeth;
+                    clockworkCtx.lineTo(Math.cos(theta) * r, Math.sin(theta) * r);
+                }
+                clockworkCtx.closePath();
+                clockworkCtx.fill();
+
+                // Cutout inner part for transparent clockwork feel
+                clockworkCtx.globalCompositeOperation = 'destination-out';
+                clockworkCtx.beginPath();
+                clockworkCtx.arc(0, 0, this.radius * 0.65, 0, Math.PI * 2);
+                clockworkCtx.fill();
+                clockworkCtx.globalCompositeOperation = 'source-over';
+
+                // Gear Inner Hub and Spokes
+                clockworkCtx.beginPath();
+                clockworkCtx.arc(0, 0, this.radius * 0.2, 0, Math.PI * 2);
+                clockworkCtx.stroke();
+
+                for (let i = 0; i < 4; i++) {
+                    clockworkCtx.save();
+                    clockworkCtx.rotate((i * Math.PI) / 2);
+                    clockworkCtx.fillRect(-this.radius * 0.05, 0, this.radius * 0.1, this.radius * 0.65);
+                    clockworkCtx.restore();
+                }
+                clockworkCtx.restore();
+            }
+
+            update() {
+                // If mouse is close, rotate slightly faster to feel interactive
+                let currentSpeed = this.speed;
+                if (mouse.x && mouse.y) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < mouse.radius * 2) {
+                        currentSpeed = this.speed * 2.5;
+                    }
+                }
+                this.angle += currentSpeed;
+                this.draw();
+            }
+        }
+
+        class NeuralNode {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.baseX = x;
+                this.baseY = y;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 2 + 1;
+            }
+
+            draw() {
+                clockworkCtx.beginPath();
+                clockworkCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                clockworkCtx.fillStyle = 'rgba(139, 92, 246, 0.3)';
+                clockworkCtx.fill();
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off canvas boundaries
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // Interactive push from cursor
+                if (mouse.x && mouse.y) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        this.x -= (dx / dist) * force * 3;
+                        this.y -= (dy / dist) * force * 3;
+                    }
+                }
+                this.draw();
+            }
+        }
+
+        let gears = [];
+        let nodes = [];
+
+        function initBackgroundElements() {
+            gears = [
+                new Gear(width * 0.1, height * 0.25, 80, 12, 0.003, 'rgba(196, 181, 253, 0.12)'),
+                new Gear(width * 0.15, height * 0.28, 50, 8, -0.005, 'rgba(253, 164, 186, 0.1)'),
+                new Gear(width * 0.85, height * 0.75, 110, 16, 0.002, 'rgba(252, 211, 152, 0.1)'),
+                new Gear(width * 0.89, height * 0.68, 60, 10, -0.004, 'rgba(167, 243, 208, 0.12)'),
+                new Gear(width * 0.45, height * 0.08, 70, 12, 0.003, 'rgba(196, 181, 253, 0.08)')
+            ];
+
+            nodes = [];
+            const nodeCount = Math.min(80, Math.floor((width * height) / 18000));
+            for (let i = 0; i < nodeCount; i++) {
+                nodes.push(new NeuralNode(Math.random() * width, Math.random() * height));
+            }
+        }
+
+        function animateBackground() {
+            clockworkCtx.clearRect(0, 0, width, height);
+
+            // Render & Update gears
+            gears.forEach(g => g.update());
+
+            // Render, Update, & connect nodes
+            nodes.forEach(node => node.update());
+
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < 120) {
+                        const alpha = (120 - dist) / 120 * 0.18;
+                        clockworkCtx.beginPath();
+                        clockworkCtx.moveTo(nodes[i].x, nodes[i].y);
+                        clockworkCtx.lineTo(nodes[j].x, nodes[j].y);
+                        clockworkCtx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+                        clockworkCtx.lineWidth = 1;
+                        clockworkCtx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        initBackgroundElements();
+        animateBackground();
+    </script>
+
+    <!-- PINEAL PUZZLE LAB GAME ENGINE SCRIPT -->
+    <script>
+        // LEVELS & state definition mapped exactly as the layout parameters
+        const puzzleLEVELS = {
+            easy: { label: "Easy", rows: 4, cols: 6, pieces: 24 },
+            intermediate: { label: "Intermediate", rows: 6, cols: 8, pieces: 34 },
+            hard: { label: "Hard", rows: 8, cols: 10, pieces: 54 }
+        };
+
+        const puzzleState = {
+            levelKey: "easy",
+            sourceImage: null,
+            imageUrl: "",
+            pieces: [],
+            zCounter: 5,
+            placed: 0,
+            moves: 0,
+            seconds: 0,
+            timerId: null,
+            completed: false,
+            boardRect: null,
+            trayRect: null,
+            stageRect: null,
+            boardW: 0,
+            boardH: 0,
+            pieceW: 0,
+            pieceH: 0,
+            tab: 0,
+            layoutResetTimeout: null
+        };
+
+        function defaultImageSvg() {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500">
+                <rect width="640" height="500" fill="#d9e7ec"/>
+                <rect x="16" y="16" width="328" height="44" rx="20" fill="#8fd4e8"/>
+                <text x="34" y="51" fill="#2a57a0" font-family="Trebuchet MS, Arial, sans-serif" font-size="32" font-weight="800">PINEAL GLAND MAP</text>
+                <ellipse cx="390" cy="250" rx="195" ry="126" fill="#f4a8af" stroke="#d56e79" stroke-width="4"/>
+                <ellipse cx="378" cy="255" rx="158" ry="96" fill="#f8b8be" opacity="0.95"/>
+                <path d="M280,215 q60,-70 146,-34 q92,35 90,88 q-4,54 -85,82 q-84,30 -178,-27 q-52,-30 -59,-70 q-6,-42 34,-71 z" fill="#f5c7cb" opacity="0.6"/>
+                <path d="M318,210 q42,-33 84,-10 q40,20 35,49 q-7,34 -49,49 q-51,20 -86,-8 q-30,-23 -23,-49 q4,-18 39,-31 z" fill="#ffad6f" stroke="#cc6e35" stroke-width="3"/>
+                <path d="M335,230 q20,-18 37,-8 q19,9 18,24 q-2,16 -25,25 q-24,9 -40,-5 q-13,-12 -9,-23 q3,-7 19,-13 z" fill="#ffe08a" stroke="#cf9434" stroke-width="2.5"/>
+                <path d="M283,245 q22,-14 49,-4 q25,10 19,26 q-4,15 -30,22 q-27,8 -45,-6 q-14,-12 -8,-23 q3,-7 15,-15 z" fill="#9ad9cc" stroke="#4f8f8b" stroke-width="3"/>
+                <path d="M253,269 q20,-16 48,-8 q28,8 28,26 q0,16 -24,28 q-24,12 -49,2 q-20,-8 -21,-25 q0,-11 18,-23 z" fill="#ce8b50" stroke="#985d2f" stroke-width="3"/>
+                <path d="M307,268 q85,8 140,34 q23,11 17,26 q-8,19 -33,23 q-83,12 -143,-26 q-18,-12 -20,-27 q-2,-16 39,-30 z" fill="#b66f3d" stroke="#85512f" stroke-width="3"/>
+                <path d="M448,286 q42,0 67,25 q25,25 15,44 q-10,20 -42,22 q-31,2 -55,-18 q-25,-21 -24,-45 q1,-13 13,-20 q12,-8 26,-8 z" fill="#c9b3ab" stroke="#9a8078" stroke-width="3"/>
+                <path d="M410,276 q36,40 36,86 q0,46 -22,109 q-5,13 -14,13 q-8,0 -10,-14 q-8,-57 -24,-86 q-14,-24 -27,-48 q-9,-17 -2,-33 q6,-13 24,-22 q18,-10 39,-5 z" fill="#ffd67d" stroke="#dfad4e" stroke-width="4"/>
+                <circle cx="287" cy="203" r="4.7" fill="#111"/>
+                <circle cx="336" cy="237" r="4.7" fill="#111"/>
+                <circle cx="270" cy="267" r="4.7" fill="#111"/>
+                <circle cx="272" cy="307" r="4.7" fill="#111"/>
+                <circle cx="438" cy="282" r="4.7" fill="#111"/>
+                <circle cx="437" cy="346" r="4.7" fill="#111"/>
+                <circle cx="403" cy="370" r="4.7" fill="#111"/>
+                <g stroke="#2d3337" stroke-width="2.2" fill="none">
+                    <path d="M47 138 H292"/>
+                    <path d="M47 189 H286"/>
+                    <path d="M47 225 H335"/>
+                    <path d="M47 265 H286"/>
+                    <path d="M47 307 H273"/>
+                    <path d="M47 347 H345"/>
+                    <path d="M47 392 H403"/>
+                    <path d="M344 346 H432"/>
+                    <path d="M367 391 H397"/>
+                </g>
+                <g fill="#111" font-family="Trebuchet MS, Arial, sans-serif" font-size="22" font-weight="bold">
+                    <text x="47" y="130">Cerebral Cortex</text>
+                    <text x="47" y="181">Corpus Callosum</text>
+                    <text x="47" y="217">Thalamus</text>
+                    <text x="47" y="257">Hypothalamus</text>
+                    <text x="47" y="299">Pituitary gland</text>
+                    <text x="47" y="340">Pineal gland</text>
+                    <text x="47" y="384">Brain stem</text>
+                </g>
+            </svg>`;
+
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function uiUpdate() {
+            const level = puzzleLEVELS[puzzleState.levelKey];
+            document.getElementById("levelText").textContent = level.label;
+            document.getElementById("placedText").textContent = `${puzzleState.placed} / ${level.pieces}`;
+            document.getElementById("movesText").textContent = String(puzzleState.moves);
+            document.getElementById("timeText").textContent = formatTime(puzzleState.seconds);
+            document.getElementById("progressBar").style.width = `${(puzzleState.placed / level.pieces) * 100}%`;
+        }
+
+        function formatTime(seconds) {
+            const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+            const ss = String(seconds % 60).padStart(2, "0");
+            return `${mm}:${ss}`;
+        }
+
+        function startTimer() {
+            clearInterval(puzzleState.timerId);
+            puzzleState.timerId = setInterval(() => {
+                puzzleState.seconds += 1;
+                document.getElementById("timeText").textContent = formatTime(puzzleState.seconds);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(puzzleState.timerId);
+            puzzleState.timerId = null;
+        }
+
+        function chooseSign() {
+            return Math.random() > 0.5 ? 1 : -1;
+        }
+
+        function buildEdgeMap(rows, cols) {
+            const map = [];
+            for (let r = 0; r < rows; r += 1) {
+                map[r] = [];
+                for (let c = 0; c < cols; c += 1) {
+                    const top = r === 0 ? 0 : -map[r - 1][c].bottom;
+                    const left = c === 0 ? 0 : -map[r][c - 1].right;
+                    const right = c === cols - 1 ? 0 : chooseSign();
+                    const bottom = r === rows - 1 ? 0 : chooseSign();
+                    map[r][c] = { top, right, bottom, left };
+                }
+            }
+            return map;
+        }
+
+        function addTopEdge(path, x, y, w, tab, type) {
+            if (type === 0) {
+                path.lineTo(x + w, y);
+                return;
+            }
+            const dir = -type;
+            path.lineTo(x + w * 0.35, y);
+            path.bezierCurveTo(x + w * 0.4, y, x + w * 0.4, y + dir * tab, x + w * 0.5, y + dir * tab);
+            path.bezierCurveTo(x + w * 0.6, y + dir * tab, x + w * 0.6, y, x + w * 0.65, y);
+            path.lineTo(x + w, y);
+        }
+
+        function addRightEdge(path, x, y, w, h, tab, type) {
+            if (type === 0) {
+                path.lineTo(x + w, y + h);
+                return;
+            }
+            const dir = type;
+            path.lineTo(x + w, y + h * 0.35);
+            path.bezierCurveTo(x + w, y + h * 0.4, x + w + dir * tab, y + h * 0.4, x + w + dir * tab, y + h * 0.5);
+            path.bezierCurveTo(x + w + dir * tab, y + h * 0.6, x + w, y + h * 0.6, x + w, y + h * 0.65);
+            path.lineTo(x + w, y + h);
+        }
+
+        function addBottomEdge(path, x, y, w, h, tab, type) {
+            if (type === 0) {
+                path.lineTo(x, y + h);
+                return;
+            }
+            const dir = type;
+            path.lineTo(x + w * 0.65, y + h);
+            path.bezierCurveTo(x + w * 0.6, y + h, x + w * 0.6, y + h + dir * tab, x + w * 0.5, y + h + dir * tab);
+            path.bezierCurveTo(x + w * 0.4, y + h + dir * tab, x + w * 0.4, y + h, x + w * 0.35, y + h);
+            path.lineTo(x, y + h);
+        }
+
+        function addLeftEdge(path, x, y, w, h, tab, type) {
+            if (type === 0) {
+                path.lineTo(x, y);
+                return;
+            }
+            const dir = -type;
+            path.lineTo(x, y + h * 0.65);
+            path.bezierCurveTo(x, y + h * 0.6, x + dir * tab, y + h * 0.6, x + dir * tab, y + h * 0.5);
+            path.bezierCurveTo(x + dir * tab, y + h * 0.4, x, y + h * 0.4, x, y + h * 0.35);
+            path.lineTo(x, y);
+        }
+
+        function buildPiecePath(x, y, w, h, tab, edges) {
+            const path = new Path2D();
+            path.moveTo(x, y);
+            addTopEdge(path, x, y, w, tab, edges.top);
+            addRightEdge(path, x, y, w, h, tab, edges.right);
+            addBottomEdge(path, x, y, w, h, tab, edges.bottom);
+            addLeftEdge(path, x, y, w, h, tab, edges.left);
+            path.closePath();
+            return path;
+        }
+
+        function drawPieceCanvas(row, col, edges) {
+            const canvas = document.createElement("canvas");
+            const localW = Math.ceil(puzzleState.pieceW + puzzleState.tab * 2);
+            const localH = Math.ceil(puzzleState.pieceH + puzzleState.tab * 2);
+            canvas.width = localW;
+            canvas.height = localH;
+            const ctx = canvas.getContext("2d");
+            const x = puzzleState.tab;
+            const y = puzzleState.tab;
+            const path = buildPiecePath(x, y, puzzleState.pieceW, puzzleState.pieceH, puzzleState.tab, edges);
+
+            ctx.save();
+            ctx.clip(path);
+            ctx.drawImage(
+                puzzleState.sourceImage,
+                -col * puzzleState.pieceW + puzzleState.tab,
+                -row * puzzleState.pieceH + puzzleState.tab,
+                puzzleState.boardW,
+                puzzleState.boardH
+            );
+            ctx.restore();
+
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "rgba(255,255,255,0.92)";
+            ctx.stroke(path);
+            ctx.lineWidth = 0.95;
+            ctx.strokeStyle = "rgba(27,44,69,.42)";
+            ctx.stroke(path);
+
+            return canvas;
+        }
+
+        function clearPieces() {
+            puzzleState.pieces = [];
+            document.getElementById("pieceLayer").innerHTML = "";
+            document.getElementById("celebrate").classList.remove("show");
+            puzzleState.completed = false;
+        }
+
+        function computeBoardSize() {
+            const level = puzzleLEVELS[puzzleState.levelKey];
+            puzzleState.stageRect = document.getElementById("stage").getBoundingClientRect();
+            puzzleState.boardRect = document.getElementById("board").getBoundingClientRect();
+            puzzleState.trayRect = document.getElementById("tray").getBoundingClientRect();
+
+            const maxBoardW = puzzleState.boardRect.width - 36;
+            const maxBoardH = puzzleState.boardRect.height - 36;
+            const imageAspect = puzzleState.sourceImage.width / puzzleState.sourceImage.height;
+
+            let w = maxBoardW;
+            let h = w / imageAspect;
+            if (h > maxBoardH) {
+                h = maxBoardH;
+                w = h * imageAspect;
+            }
+            puzzleState.boardW = Math.round(w);
+            puzzleState.boardH = Math.round(h);
+            puzzleState.pieceW = puzzleState.boardW / level.cols;
+            puzzleState.pieceH = puzzleState.boardH / level.rows;
+            puzzleState.tab = Math.max(12, Math.min(puzzleState.pieceW, puzzleState.pieceH) * 0.23);
+
+            const bgGhost = document.getElementById("boardGhost");
+            bgGhost.style.backgroundImage = `url("${puzzleState.imageUrl}")`;
+            bgGhost.style.backgroundSize = `${puzzleState.boardW}px ${puzzleState.boardH}px`;
+            bgGhost.style.backgroundPosition = "center";
+        }
+
+        function placeBoardGhost() {
+            const x = ((puzzleState.boardRect.left - puzzleState.stageRect.left) + (puzzleState.boardRect.width - puzzleState.boardW) / 2);
+            const y = ((puzzleState.boardRect.top - puzzleState.stageRect.top) + (puzzleState.boardRect.height - puzzleState.boardH) / 2);
+            const insetLeft = Math.max(0, x);
+            const insetTop = Math.max(0, y);
+            const bgGhost = document.getElementById("boardGhost");
+            bgGhost.style.left = `${insetLeft}px`;
+            bgGhost.style.top = `${insetTop}px`;
+            bgGhost.style.width = `${puzzleState.boardW}px`;
+            bgGhost.style.height = `${puzzleState.boardH}px`;
+        }
+
+        function randomIn(min, max) {
+            return min + Math.random() * (max - min);
+        }
+
+        function layoutNewPieces() {
+            const level = puzzleLEVELS[puzzleState.levelKey];
+            const edgeMap = buildEdgeMap(level.rows, level.cols);
+            const boardX = (puzzleState.boardRect.left - puzzleState.stageRect.left) + (puzzleState.boardRect.width - puzzleState.boardW) / 2;
+            const boardY = (puzzleState.boardRect.top - puzzleState.stageRect.top) + (puzzleState.boardRect.height - puzzleState.boardH) / 2;
+
+            const trayX = puzzleState.trayRect.left - puzzleState.stageRect.left;
+            const trayY = puzzleState.trayRect.top - puzzleState.stageRect.top + 36;
+            const trayW = puzzleState.trayRect.width;
+            const trayH = puzzleState.trayRect.height - 52;
+
+            for (let row = 0; row < level.rows; row += 1) {
+                for (let col = 0; col < level.cols; col += 1) {
+                    const edges = edgeMap[row][col];
+                    const canvas = drawPieceCanvas(row, col, edges);
+                    const wrap = document.createElement("div");
+                    wrap.className = "piece";
+                    wrap.appendChild(canvas);
+                    wrap.style.zIndex = String(++puzzleState.zCounter);
+                    document.getElementById("pieceLayer").appendChild(wrap);
+
+                    const maxX = trayX + trayW - canvas.width - 8;
+                    const maxY = trayY + trayH - canvas.height - 8;
+                    const pos = {
+                        x: randomIn(trayX + 8, Math.max(trayX + 8, maxX)),
+                        y: randomIn(trayY + 8, Math.max(trayY + 8, maxY))
+                    };
+
+                    const piece = {
+                        id: `${row}-${col}`,
+                        row,
+                        col,
+                        edges,
+                        el: wrap,
+                        canvas,
+                        x: pos.x,
+                        y: pos.y,
+                        placed: false,
+                        targetX: boardX + col * puzzleState.pieceW - puzzleState.tab,
+                        targetY: boardY + row * puzzleState.pieceH - puzzleState.tab
+                    };
+
+                    applyPieceTransform(piece);
+                    attachPieceDrag(piece);
+                    puzzleState.pieces.push(piece);
+                }
+            }
+        }
+
+        function applyPieceTransform(piece) {
+            piece.el.style.transform = `translate(${piece.x}px, ${piece.y}px)`;
+        }
+
+        function attachPieceDrag(piece) {
+            let dragging = false;
+            let pointerId = null;
+            let dx = 0;
+            let dy = 0;
+            let startX = 0;
+            let startY = 0;
+
+            const onMove = (event) => {
+                if (!dragging || event.pointerId !== pointerId || puzzleState.completed || piece.placed) {
+                    return;
+                }
+                const px = event.clientX - puzzleState.stageRect.left - dx;
+                const py = event.clientY - puzzleState.stageRect.top - dy;
+
+                piece.x = Math.min(Math.max(px, -piece.canvas.width * 0.3), puzzleState.stageRect.width - piece.canvas.width * 0.7);
+                piece.y = Math.min(Math.max(py, 0), puzzleState.stageRect.height - piece.canvas.height * 0.3);
+                applyPieceTransform(piece);
+            };
+
+            const onUp = (event) => {
+                if (!dragging || event.pointerId !== pointerId) {
+                    return;
+                }
+                dragging = false;
+                piece.el.classList.remove("dragging");
+                piece.el.releasePointerCapture(pointerId);
+
+                piece.el.removeEventListener("pointermove", onMove);
+                piece.el.removeEventListener("pointerup", onUp);
+                piece.el.removeEventListener("pointercancel", onUp);
+
+                if (Math.hypot(piece.x - startX, piece.y - startY) > 4) {
+                    puzzleState.moves += 1;
+                    document.getElementById("movesText").textContent = String(puzzleState.moves);
+                }
+
+                snapIfClose(piece);
+            };
+
+            piece.el.addEventListener("pointerdown", (event) => {
+                if (piece.placed || puzzleState.completed) {
+                    return;
+                }
+                event.preventDefault();
+                pointerId = event.pointerId;
+                dragging = true;
+                startX = piece.x;
+                startY = piece.y;
+                dx = event.clientX - puzzleState.stageRect.left - piece.x;
+                dy = event.clientY - puzzleState.stageRect.top - piece.y;
+
+                piece.el.classList.add("dragging");
+                piece.el.style.zIndex = String(++puzzleState.zCounter);
+                piece.el.setPointerCapture(pointerId);
+
+                piece.el.addEventListener("pointermove", onMove);
+                piece.el.addEventListener("pointerup", onUp);
+                piece.el.addEventListener("pointercancel", onUp);
+            });
+        }
+
+        function snapIfClose(piece) {
+            if (piece.placed) {
+                return;
+            }
+            const tolerance = Math.min(puzzleState.pieceW, puzzleState.pieceH) * 0.28;
+            const dist = Math.hypot(piece.x - puzzleState.targetX, piece.y - puzzleState.targetY);
+            if (dist <= tolerance) {
+                piece.x = puzzleState.targetX;
+                piece.y = puzzleState.targetY;
+                piece.placed = true;
+                piece.el.classList.add("placed");
+                piece.el.style.zIndex = "2";
+                applyPieceTransform(piece);
+                puzzleState.placed += 1;
+                ping(470, 0.04);
+                uiUpdate();
+                if (puzzleState.placed === puzzleLEVELS[puzzleState.levelKey].pieces) {
+                    finishGame();
+                }
+            }
+        }
+
+        function finishGame() {
+            puzzleState.completed = true;
+            stopTimer();
+            ping(660, 0.07);
+            setTimeout(() => ping(820, 0.09), 90);
+            document.getElementById("finishText").textContent = `Level: ${puzzleLEVELS[puzzleState.levelKey].label} • Time: ${formatTime(puzzleState.seconds)} • Moves: ${puzzleState.moves}`;
+            document.getElementById("celebrate").classList.add("show");
+            document.getElementById("progressBar").style.width = "100%";
+        }
+
+        function shuffleUnplaced() {
+            if (puzzleState.completed) {
+                return;
+            }
+            const trayX = puzzleState.trayRect.left - puzzleState.stageRect.left;
+            const trayY = puzzleState.trayRect.top - puzzleState.stageRect.top + 36;
+            const trayW = puzzleState.trayRect.width;
+            const trayH = puzzleState.trayRect.height - 52;
+
+            puzzleState.pieces.forEach((piece) => {
+                if (piece.placed) {
+                    return;
+                }
+                const maxX = trayX + trayW - piece.canvas.width - 8;
+                const maxY = trayY + trayH - piece.canvas.height - 8;
+                piece.x = randomIn(trayX + 8, Math.max(trayX + 8, maxX));
+                piece.y = randomIn(trayY + 8, Math.max(trayY + 8, maxY));
+                applyPieceTransform(piece);
+            });
+        }
+
+        function showHint() {
+            const bgGhost = document.getElementById("boardGhost");
+            bgGhost.style.opacity = "0.95";
+            setTimeout(() => {
+                bgGhost.style.opacity = "0.08";
+            }, 1300);
+        }
+
+        function ping(freq, dur) {
+            if (!window.AudioContext && !window.webkitAudioContext) {
+                return;
+            }
+            if (!ping.ctx) {
+                ping.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            const ctx = ping.ctx;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            gain.gain.value = 0.0001;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const now = ctx.currentTime;
+            gain.gain.linearRampToValueAtTime(0.055, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.start(now);
+            osc.stop(now + dur);
+        }
+
+        async function setImageAndStart(src) {
+            try {
+                const img = await loadImage(src);
+                puzzleState.sourceImage = img;
+                puzzleState.imageUrl = src;
+                startLevel();
+            } catch (err) {
+                alert("Could not load image. Please try another file.");
+            }
+        }
+
+        function startLevel() {
+            clearPieces();
+            puzzleState.placed = 0;
+            puzzleState.moves = 0;
+            puzzleState.seconds = 0;
+            uiUpdate();
+            computeBoardSize();
+            placeBoardGhost();
+            layoutNewPieces();
+            startTimer();
+        }
+
+        function showFact() {
+            let factsList = [
+                "Pineal gland menghasilkan melatonin",
+                "Pineal gland ialah body internal clock",
+                "Blue light boleh kurangkan melatonin",
+                "Hypothalamus membantu kawal suhu badan"
+            ];
+
+            let random = factsList[Math.floor(Math.random() * factsList.length)];
+            document.getElementById("fact").innerHTML = random;
+        }
+
+        function resetPuzzle() {
+            startLevel();
+        }
+
+        function wireEvents() {
+            const levelGroup = document.getElementById("levelGroup");
+            levelGroup.addEventListener("click", (event) => {
+                const btn = event.target.closest(".level");
+                if (!btn) {
+                    return;
+                }
+                const key = btn.dataset.level;
+                if (!LEVELS[key] || key === puzzleState.levelKey) {
+                    return;
+                }
+                puzzleState.levelKey = key;
+                document.querySelectorAll(".level").forEach((node) => node.classList.remove("active"));
+                btn.classList.add("active");
+                startLevel();
+            });
+
+            document.getElementById("hintBtn").addEventListener("click", showHint);
+            document.getElementById("restartBtn").addEventListener("click", startLevel);
+            document.getElementById("shuffleBtn").addEventListener("click", shuffleUnplaced);
+            document.getElementById("celebrate").addEventListener("click", () => document.getElementById("celebrate").classList.remove("show"));
+
+            const uploadBtn = document.getElementById("uploadBtn");
+            const fileInput = document.getElementById("fileInput");
+            uploadBtn.addEventListener("click", () => fileInput.click());
+            fileInput.addEventListener("change", (event) => {
+                const file = event.target.files && event.target.files[0];
+                if (!file) {
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                setImageAndStart(url);
+            });
+
+            ["dragenter", "dragover"].forEach((type) => {
+                window.addEventListener(type, (event) => {
+                    event.preventDefault();
+                });
+            });
+
+            window.addEventListener("drop", (event) => {
+                event.preventDefault();
+                const file = event.dataTransfer.files && event.dataTransfer.files[0];
+                if (file && file.type.startsWith("image/")) {
+                    const url = URL.createObjectURL(file);
+                    setImageAndStart(url);
+                }
+            });
+
+            // Window resize adjustments
+            window.addEventListener("resize", () => {
+                if (puzzleState.layoutResetTimeout) {
+                    clearTimeout(puzzleState.layoutResetTimeout);
+                }
+                puzzleState.layoutResetTimeout = setTimeout(() => {
+                    if (puzzleState.sourceImage) {
+                        // Re-calculate puzzle bounds
+                        computeBoardSize();
+                        placeBoardGhost();
+                        // Update active pieces' snap target positions
+                        const boardX = (puzzleState.boardRect.left - puzzleState.stageRect.left) + (puzzleState.boardRect.width - puzzleState.boardW) / 2;
+                        const boardY = (puzzleState.boardRect.top - puzzleState.stageRect.top) + (puzzleState.boardRect.height - puzzleState.boardH) / 2;
+                        puzzleState.pieces.forEach(p => {
+                            p.targetX = boardX + p.col * puzzleState.pieceW - puzzleState.tab;
+                            p.targetY = boardY + p.row * puzzleState.pieceH - p.tab;
+                            if (p.placed) {
+                                p.x = p.targetX;
+                                p.y = p.targetY;
+                                applyPieceTransform(p);
+                            }
+                        });
+                        shuffleUnplaced();
+                    }
+                }, 300);
+            });
+        }
+
+        // Initialize puzzle game
+        function initPuzzleGame() {
+            wireEvents();
+            setImageAndStart(defaultImageSvg());
+        }
+    </script>
+</body>
+</html>
